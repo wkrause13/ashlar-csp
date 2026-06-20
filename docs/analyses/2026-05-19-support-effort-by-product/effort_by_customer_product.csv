@@ -1,0 +1,216 @@
+customer_name,bucket,tickets,total_effort
+Acquia Inc.,Istio Support,5,77
+Adobe Systems,Istio Support,15,218
+Agicap,Gloo Mesh,2,16
+AJ Bell Business Solutions Limited,Istio Support,9,135
+"Alation, Inc.",Istio Support,46,1357
+Allstate,Istio Support,24,562
+"American Express Travel Related Services Company, INC.",Gloo Gateway,183,1902
+"American Express Travel Related Services Company, INC.",Istio Support,92,1649
+"American Express Travel Related Services Company, INC.",Gloo Mesh,4,24
+"Apple, Inc.",Istio Support,1,17
+"Applied Research Associates, Inc.",Istio Support,1,23
+Armis,Istio Support,4,58
+Avis Budget,Gloo Gateway,17,871
+Avis Budget,Istio Support,8,347
+Avis Budget,kgateway,4,302
+Avis Budget,Gloo Mesh,5,157
+Bank Leumi,Istio Support,2,30
+Bedrock streaming,Gloo Gateway,99,2309
+Bedrock streaming,Istio Support,22,352
+Bees Global AG,Istio Support,18,378
+Bharti Airtel Limited,Gloo Gateway,71,791
+Bharti Airtel Limited,Istio Support,13,342
+Bharti Airtel Limited,Gloo Mesh,2,25
+BitSight Technologies,Gloo Gateway,6,400
+Blip,Istio Support,3,66
+Bluecore,Gloo Gateway,23,465
+BMW,Gloo Gateway,2,34
+BMW,kgateway,1,8
+Bol.com B.V.,Istio Support,18,401
+Brenntag SE,Gloo Mesh,22,525
+Brenntag SE,Istio Support,12,447
+C6 Bank,Gloo Mesh,28,421
+C6 Bank,Istio Support,11,160
+C6 Bank,Other,2,147
+Caixabank,Istio Support,30,316
+Calendly LLC,Gloo Gateway,3,26
+"CARFAX, Inc.",Gloo Gateway,66,3106
+"CARFAX, Inc.",Istio Support,23,1179
+"CARFAX, Inc.",Gloo Mesh,3,42
+CDW,Gloo Gateway,1,23
+Cellebrite,Istio Support,19,304
+Centraal Justitieel Incassobureau,Gloo Gateway,22,789
+Centraal Justitieel Incassobureau,Istio Support,14,550
+Centraal Justitieel Incassobureau,kgateway,1,11
+Centraal Justitieel Incassobureau,Gloo Mesh,1,8
+"Chick-fil-A, Inc.",Gloo Gateway,29,756
+"Chick-fil-A, Inc.",Istio Support,10,531
+"Chick-fil-A, Inc.",Other,9,167
+Chipotle Mexican Grill,Gloo Gateway,10,108
+CIGNA Corporate Services LLC,Istio Support,6,610
+CIGNA Corporate Services LLC,Gloo Gateway,4,189
+CIGNA Corporate Services LLC,Gloo Mesh,3,157
+Citizens Financial,Gloo Gateway,25,326
+Citizens Financial,Istio Support,13,181
+Citizens Financial,agentgateway,12,149
+Citizens Financial,kgateway,9,90
+Citizens Financial,Gloo Mesh,2,45
+"Cloudera, Inc.",Istio Support,21,551
+"Cloudera, Inc.",Gloo Gateway,9,539
+"Cloudera, Inc.",agentgateway,1,56
+"Cloudera, Inc.",Gloo Mesh,3,48
+"Cloudera, Inc.",kgateway,1,6
+Coinbase,Istio Support,21,855
+Coinbase,Gloo Mesh,1,10
+Collibra,Istio Support,18,277
+Compassion International,Gloo Gateway,5,52
+Confluent,Istio Support,30,1989
+Constant Contact,Gloo Gateway,16,1164
+Constant Contact,Istio Support,10,409
+Constant Contact,kgateway,1,16
+"Corelight, Inc.",Gloo Gateway,6,136
+Coupa,Gloo Gateway,32,869
+Crealogix AG,Gloo Gateway,7,88
+Department of Health Care Services,Gloo Gateway,5,119
+Department of Health Care Services,Istio Support,2,19
+Domain Holdings Ltd,Gloo Gateway,7,256
+Domino's,Istio Support,6,345
+Domino's,Gloo Gateway,18,314
+Domino's,Other,3,115
+Domino's,Gloo Mesh,6,92
+EBRC,Gloo Gateway,10,175
+EBRC,Gloo Mesh,1,5
+EDEKA IT,Istio Support,10,295
+EDEKA IT,Gloo Mesh,10,116
+Enterprise Products Partners,Gloo Mesh,34,469
+Enterprise Products Partners,Istio Support,16,416
+EquipmentShare,Gloo Gateway,3,48
+EquipmentShare,Istio Support,3,12
+Fastweb SpA,Istio Support,2,25
+FICO,Istio Support,33,433
+FICO,Gloo Mesh,30,360
+FICO,Other,16,205
+First National Bank of Omaha,Istio Support,12,134
+"Fitch Group, Inc.",Gloo Gateway,20,317
+"Fitch Group, Inc.",kgateway,4,62
+"Fitch Group, Inc.",Gloo Mesh,3,39
+"Fitch Group, Inc.",Istio Support,2,33
+"Fitch Group, Inc.",Other,1,4
+Flowcode,Gloo Gateway,1,27
+Fremtind,Gloo Gateway,1,5
+FundSERV Inc.,Istio Support,6,153
+Grabtaxi Holdings Pte Ltd,Istio Support,2,46
+Grainger US,Gloo Mesh,89,2801
+Grainger US,Istio Support,63,1989
+Hinge Health,Istio Support,1,46
+HSBC Holdings PLC,Istio Support,11,292
+HSBC Holdings PLC,Gloo Mesh,1,28
+HSBC Holdings PLC,Gloo Gateway,2,9
+Ingenico SA,Gloo Gateway,5,51
+Ingenico SA,kgateway,1,26
+"InterOperability Bidco, Inc d.b.a. Rhapsody",Gloo Gateway,1,10
+Intesa Sanpaolo,Gloo Mesh,38,555
+Intesa Sanpaolo,Istio Support,24,349
+Intesa Sanpaolo,Gloo Gateway,1,40
+"KBX Logistics, LLC",Istio Support,1,65
+"KBX Logistics, LLC",Gloo Gateway,3,62
+Kongsberg Digital,Istio Support,5,149
+Kongsberg Digital,Gloo Mesh,2,25
+Kongsberg Digital,Gloo Gateway,1,11
+Kongsberg Digital,kgateway,1,5
+"Kyndryl, Inc",Gloo Gateway,10,75
+"Kyndryl, Inc",Istio Support,3,54
+"Kyndryl, Inc",kgateway,2,15
+Lululemon Athletica,Istio Support,7,50
+Macquarie Group Services Australia Pty Ltd ABN 53 116 467 031,Gloo Gateway,65,799
+Marriott,Istio Support,12,158
+Mattel,Gloo Gateway,28,513
+MCB Puerto Rico LLC,Gloo Mesh,25,271
+"MedAmerica, Inc. dba Vituity",Gloo Mesh,1,31
+Mehiläinen Oy,Gloo Gateway,3,103
+Mission Lane,Gloo Gateway,6,58
+Mission Lane,Gloo Mesh,2,12
+Mooney S.p.A,Gloo Mesh,11,257
+Mooney S.p.A,Istio Support,6,111
+"Motive Technologies, Inc.",Gloo Gateway,8,135
+Nationwide Building Society,Istio Support,10,84
+Nationwide Building Society,Gloo Mesh,3,25
+NetApp,Istio Support,5,79
+New Relic,Gloo Gateway,18,529
+New Relic,Istio Support,6,218
+Offerup,Gloo Gateway,3,124
+OLX Global B.V.,Gloo Mesh,13,401
+"OpenAI OpCo, LLC",Istio Support,6,83
+OpenTable,Istio Support,16,633
+Open Text Inc,Istio Support,6,73
+Oscar Management Corporation,Istio Support,27,1482
+OutSystems,Gloo Gateway,38,1111
+OutSystems,kgateway,3,44
+Pacific Investment Management Company LLC,Gloo Gateway,21,300
+ParkMobile,Gloo Gateway,2,13
+Pegasystems,Gloo Gateway,28,505
+Pegasystems,Istio Support,11,386
+PepsiCo,Istio Support,12,141
+Public Safety Canada,Gloo Gateway,5,12
+QlikTech Inc.,Gloo Gateway,14,436
+QlikTech Inc.,kgateway,1,6
+Qualcomm Incorporated,Gloo Gateway,26,450
+Qualcomm Incorporated,Gloo Mesh,6,143
+Qualcomm Incorporated,kgateway,3,64
+RBC,Istio Support,9,99
+"Recreational Equipment, Inc. (REI)",Gloo Gateway,1,29
+"Redis, Inc.",Istio Support,15,494
+REPAY,Gloo Gateway,14,1297
+SAINTLY HOLDINGS PTY,Gloo Gateway,3,70
+Scout Motors,Istio Support,1,3
+SentinelOne Group,Gloo Gateway,8,171
+Sephora,Istio Support,33,486
+"Shipt, Inc.",Gloo Mesh,19,719
+"Shipt, Inc.",Istio Support,13,692
+"Shipt, Inc.",Gloo Gateway,18,619
+"Shipt, Inc.",kgateway,6,138
+"Shipt, Inc.",Other,7,114
+Shop-Apotheke Service B.V. Cost center 504100,Istio Support,7,186
+Shop-Apotheke Service B.V. Cost center 504100,Gloo Gateway,3,34
+Skyflow,Istio Support,11,486
+Skyflow,Gloo Edge,1,39
+Skyflow,Gloo Mesh,1,30
+Skyscanner,Istio Support,13,215
+Snyk Ltd,Gloo Gateway,8,601
+Soloio,Gloo Gateway,6,17
+StockX,Gloo Mesh,2,88
+StockX,Gloo Gateway,2,64
+Swissquote Bank SA,agentgateway,1,2
+Telenet BV,Istio Support,13,284
+Telenet BV,Gloo Mesh,14,184
+"TelevisaUnivision Digital, Inc. f/k/a Univision Interactive Media, Inc.",Gloo Gateway,6,89
+Texas Capital Bank,Gloo Mesh,10,169
+Texas Capital Bank,Istio Support,4,30
+Textkernel,Gloo Gateway,9,341
+The New York Times Company,Gloo Gateway,17,621
+The New York Times Company,Istio Support,3,317
+The New York Times Company,kgateway,2,159
+Ticketmaster LLC,Gloo Gateway,76,2635
+Ticketmaster LLC,kgateway,13,351
+Ticketmaster LLC,Gloo Mesh,2,50
+T-Mobile USA,Gloo Gateway,103,1244
+T-Mobile USA,Istio Support,51,742
+T-Mobile USA,Gloo Mesh,1,7
+TomTom International BV,Gloo Mesh,45,1395
+Transmax Pty Ltd,Gloo Gateway,1,4
+Trust Bank Singapore Limited (registration No. 202039712G),Gloo Mesh,12,87
+Trust Bank Singapore Limited (registration No. 202039712G),Other,5,54
+Trust Bank Singapore Limited (registration No. 202039712G),Istio Support,6,42
+USAA,Gloo Gateway,73,2381
+USAA,Istio Support,28,786
+US Customs and Border Protection CBP,Gloo Gateway,65,963
+US Customs and Border Protection CBP,kgateway,8,136
+US Customs and Border Protection CBP,Istio Support,6,65
+"Varis, Inc.",Gloo Gateway,1,79
+Via Transportation Inc.,Gloo Gateway,11,280
+Vonage Holdings Corp.,Gloo Gateway,6,293
+Wabtec Corporation,Istio Support,3,18
+Xero Limited,Gloo Gateway,43,1650
+ZF DIGITAL SOLUTIONS INTERNATIONAL bv,Gloo Gateway,16,242
+Zooplus SE,Istio Support,32,1317

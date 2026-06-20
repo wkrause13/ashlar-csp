@@ -1,0 +1,17 @@
+# Navigation ordering for documentation
+# This file defines the display order of documentation articles in each category
+
+onboarding:
+  - getting-started
+  - dashboard-overview
+
+features:
+  - activity-timeline
+  - sentiment-analysis
+  - risk-scoring
+  - saved-views
+  - ai-chat-search
+
+admin:
+  - field-mappings
+  - user-management

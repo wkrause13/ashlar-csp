@@ -1,0 +1,40 @@
+# Build stage
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /build
+
+# Install swag for swagger generation
+RUN go install github.com/swaggo/swag/cmd/swag@latest
+
+# Copy dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Copy migrations to embedded location (gitignored locally, needed for embed)
+RUN cp -r db/migrations internal/migrate/migrations
+
+# Generate swagger docs (CGO_ENABLED=0 prevents swag from trying to parse cgo dependencies)
+RUN CGO_ENABLED=0 swag init -g internal/api/docs/doc.go -o docs --parseDependency --parseInternal
+
+# Build api binary (embed migrations)
+RUN CGO_ENABLED=0 go build -tags embedmigrations -o api ./cmd/api
+
+# Runtime stage
+FROM alpine:latest
+
+RUN apk --no-cache add ca-certificates
+
+WORKDIR /app
+
+COPY --from=builder /build/api /app/api
+
+# Copy web static files
+COPY --from=builder /build/web/dist /app/web
+
+EXPOSE 8080
+
+ENTRYPOINT ["/app/api"]
+CMD ["serve"]

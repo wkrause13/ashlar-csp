@@ -1,0 +1,15 @@
+Company,Product,Contracted Date,Current ARR,Activity-Log Verdict,Evidence Date,Evidence Summary,Update Needed
+USAA,Istio,2025-06-04,1600000,Not in Production,2025-10-27,Still in onboarding/MVP. Oct 2025 sessions cover cert and east-west peering troubleshooting; internal KT note says long-term goal is helping USAA succeed with ambient.,No
+USAA,Support,2025-06-04,200000,Not in Production,2025-10-27,Tied to Istio; Istio not in production yet.,No
+"Apple, Inc.",Istio,2025-08-01,1179876,Not in Production,2026-05-18,Control plane (Istio Ambient mesh) deployed but 5-6 alpha services not yet enmeshed; rollout target by 2026-06-30. Pre-production but very close.,No
+T-Mobile USA,agentgateway,2025-01-28,250000,Not in Production,2026-03-10,Still in phased rollout planning (GitLab/Atlassian/Figma tools); changed plan from 10% split to 100% per-tool phased.,No
+The New York Times Company,Istio,2025-07-31,218275,Not in Production,2026-05-06,OSS Istio runs in prod; Solo Gloo Mesh Ambient blocked on authz policy affecting two large tenants before production cutover.,No
+Bedrock streaming,Gloo Mesh Core,2024-12-18,200000,Not in Production,2024-12-12,No clear evidence of Gloo Mesh Core specifically reaching production. GG deployed on 1 staging env with 2 APIs.,No
+"Kyndryl, Inc",kgateway,2025-08-28,196728,Not in Production,2026-01-15,Kyndryl runs Gloo Gateway v1.20.x in prod (separate asset); migration to kgateway v2 planned once feature parity is achieved. kgateway SKU specifically not in prod.,No
+"Kyndryl, Inc",Support - Istio,2025-08-28,193200,Not in Production,2026-04-30,Service mesh (Istio ambient) rollout planned for next quarter; Istio not in prod yet.,No
+Domain Holdings Ltd,Istio,2024-07-29,173555,Not in Production,2025-05-21,Onboarding going well for Gateway; mesh discovery and design starts post-July 2025. Istio is Phase 3 in their roadmap.,No
+Citizens Financial,kgateway,2024-12-20,157100,Not in Production,2026-04-01,Mesh in prod and Agent Gateway production deployment in March 2026; kgateway 2.1.4 upgrade still in P2 non-prod as of 2026-04. kgateway base SKU not in prod.,No
+"Fiserv Solutions, LLC",kgateway,2025-08-01,135450,Not in Production,2026-05-05,Production timeline: end of Q2 2026 (June). MVP using hardcoded V1 acceptable until end of June; full dynamic path support required for production migration.,No
+Starburst,Istio,2025-09-05,132447,Not in Production,2026-04-03,Cannot ship to production due to intermittent verify-istio-connection failures (Azure-specific); several months behind original Jan 2026 stretch goal.,No
+EquipmentShare,Istio,2025-01-23,126694,Not in Production,2025-05-14,2025-02 OBDM stated they were on AWS App Mesh not Istio. Discussion of Ambient mode for the mesh continues; no Istio production go-live captured.,No
+"Redis, Inc.",Istio,2025-08-08,122148,Not in Production,2026-04-14,2025-08 PoC active with expired trial license; last activity 2026-04-14 is a renewal discussion only. No production go-live evidence.,No

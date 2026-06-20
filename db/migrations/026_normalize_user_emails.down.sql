@@ -1,0 +1,5 @@
+-- This migration cannot be fully reversed as:
+-- 1. Deleted duplicate users cannot be restored
+-- 2. Original email case cannot be recovered
+-- The normalization to lowercase is a one-way data transformation.
+-- No action needed - emails will remain lowercase.

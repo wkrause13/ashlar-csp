@@ -1,0 +1,47 @@
+version: "2"
+
+run:
+  timeout: 5m
+  tests: true
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/solo-io/customer360
+
+linters:
+  default: none
+  enable:
+    # Essential linters
+    - govet
+    - ineffassign
+    - staticcheck
+    # Security
+    - gosec
+    # Code quality
+    - misspell
+  settings:
+    misspell:
+      locale: US
+    gosec:
+      excludes:
+        - G101  # Hardcoded credentials (false positives on URLs)
+        - G104  # Unhandled errors (too noisy)
+        - G109  # Integer overflow (strconv.Atoi to int32 is safe for our use cases)
+        - G112  # Slowloris attack (we handle timeouts elsewhere)
+        - G115  # Integer overflow conversion
+        - G304  # File inclusion via variable (we validate paths)
+        - G306  # WriteFile permissions (0644 is fine for config files)
+        - G307  # Deferring Close on writable file
+    staticcheck:
+      checks:
+        - "all"
+        - "-ST*"     # All style checks
+        - "-QF*"     # All quick fix suggestions
+        - "-S1009"   # Omit nil check before len
+        - "-S1016"   # Struct conversion style
+        - "-S1024"   # time.Until suggestion

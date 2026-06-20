@@ -1,0 +1,8 @@
+bucket,tickets,total_effort,pct_of_portfolio
+Gloo Gateway,1479,35274,46.06
+Istio Support,1093,28986,37.85
+Gloo Mesh,457,9837,12.84
+kgateway,61,1439,1.88
+Other,43,806,1.05
+agentgateway,14,207,0.27
+Gloo Edge,1,39,0.05

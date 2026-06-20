@@ -1,0 +1,27 @@
+# Build stage
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /build
+
+# Copy dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build ai-worker binary
+RUN CGO_ENABLED=0 go build -o ai-worker ./cmd/ai-worker
+
+# Runtime stage
+FROM alpine:latest
+
+# Install ca-certificates for HTTPS and wget for cloud-sql-proxy quitquitquit signal
+RUN apk --no-cache add ca-certificates wget
+
+WORKDIR /app
+
+COPY --from=builder /build/ai-worker /app/ai-worker
+COPY --from=builder /build/docs/user-docs /app/docs/user-docs
+
+ENTRYPOINT ["/app/ai-worker"]

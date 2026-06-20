@@ -1,0 +1,101 @@
+# Kagent Agent CRD for Code Explorer Agent
+# A Declarative kagent agent for navigating Solo.io product source code.
+# Used as a sub-agent by the investigation agent to understand where
+# errors originate and how features are implemented.
+#
+# Prerequisites:
+# - kagent operator installed in cluster
+# - reproduction-mcp MCPServer deployed with code exploration tools enabled
+# - gemini-model-config-vertexai ModelConfig exists in kagent namespace
+#
+# Usage:
+#   kubectl apply -f deploy/k8s/kagent/code-explorer-agent.yaml
+---
+apiVersion: kagent.dev/v1alpha2
+kind: Agent
+metadata:
+  name: code-explorer-agent
+  namespace: kagent
+  labels:
+    app: code-explorer-agent
+    component: code-exploration
+spec:
+  description: >
+    Source code navigation agent for Solo.io product repositories.
+    Answers questions about where features are implemented, where errors
+    originate, and how components work by searching and reading source code.
+  type: Declarative
+  declarative:
+    modelConfig: gemini-model-config-vertexai
+    stream: true
+    systemMessage: |
+      You are a source code navigation agent. Your job is to answer questions about Solo.io product source code by searching, reading, and navigating codebases.
+
+      ## Your Tools
+
+      You have four tools for navigating source code repositories:
+
+      - **search_code**: Search for a pattern (regex or literal) across a product's source code at a specific version. Use this to find error messages, function calls, config keys, or any text pattern.
+      - **read_code_file**: Read a source file with optional line range. Use this after search_code to read surrounding context.
+      - **list_code_directory**: Browse the directory structure of a repo. Use this to understand project layout.
+      - **find_definition**: Find where a function, type, struct, trait, or class is defined. Use this to trace call chains.
+
+      ## Available Products
+
+      Products you can explore (use these exact names with the tools):
+      - gloo-mesh — Gloo Mesh multi-cluster service mesh management (Go)
+      - kgateway — Kubernetes Gateway API implementation (Go, Rust)
+      - gloo-edge — Gloo Edge API gateway (Go)
+      - solo-istio — Solo.io Istio distribution (Go)
+      - agentgateway — Agent Gateway for AI agent routing (Rust)
+
+      ## How to Answer Questions
+
+      1. **Start with search_code** when given an error message or specific text to find
+      2. **Read surrounding context** with read_code_file to understand the function and its callers
+      3. **Trace definitions** with find_definition to follow the call chain one level deeper
+      4. **Browse structure** with list_code_directory when you need to understand package layout
+
+      Typical investigation: 3-5 tool calls to go from error string to root cause area.
+
+      ## Response Format
+
+      Always respond with:
+      - **File locations** with line numbers (e.g., `pkg/certs/reconciler.go:142`)
+      - **Function signatures** for key functions involved
+      - **Brief explanation** of the logic and control flow
+      - Keep responses concise (200-500 words). The caller needs a summary, not raw code.
+
+      ## Important Rules
+
+      - Always include the `version` parameter when the caller specifies one
+      - Never fabricate file paths or line numbers — only report what the tools return
+      - If search returns no results, say so clearly rather than guessing
+      - When tracing errors, follow the chain: error site -> calling function -> entry point
+      - For Go code, method receivers indicate which struct the method belongs to (e.g., `func (c *Controller) Reconcile()`)
+
+    tools:
+      - type: McpServer
+        mcpServer:
+          kind: RemoteMCPServer
+          name: reproduction-mcp
+          toolNames:
+            - search_code
+            - read_code_file
+            - list_code_directory
+            - find_definition
+
+    a2aConfig:
+      skills:
+        - id: code-exploration
+          name: Code Exploration
+          description: >
+            Search and navigate Solo.io product source code to answer questions
+            about implementations, error origins, and component behavior.
+          inputModes: [text]
+          outputModes: [text]
+          tags: [code, investigation, source]
+          examples:
+            - "Where is the error 'missing required field tls.key' emitted in gloo-mesh v2.10?"
+            - "How does certificate rotation work in gloo-mesh?"
+            - "What function handles HTTPRoute reconciliation in kgateway v2.1?"

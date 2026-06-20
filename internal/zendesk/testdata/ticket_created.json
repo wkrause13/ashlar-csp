@@ -1,0 +1,33 @@
+{
+  "id": "475d62a7-a0e7-4f24-9c10-1234567890ab",
+  "type": "zen:event-type:ticket.created",
+  "time": "2026-05-14T22:02:21.013044828Z",
+  "subject": "zen:ticket:8758",
+  "event": {
+    "meta": {
+      "sequence": {
+        "id": "01HJF-seq-1",
+        "position": 1,
+        "total": 1
+      }
+    }
+  },
+  "detail": {
+    "id": "8758",
+    "via": { "channel": "web_service" },
+    "tags": ["enterprise", "support"],
+    "status": "NEW",
+    "subject": "Help with ambient mode setup",
+    "priority": "LOW",
+    "is_public": true,
+    "created_at": "2026-05-14T22:02:21Z",
+    "updated_at": "2026-05-14T22:02:21Z",
+    "actor_id": "23725071870484",
+    "requester_id": "23725071870484",
+    "assignee_id": null,
+    "organization_id": "35005513237140",
+    "description": "Trying to enable ambient mode on Istio 1.24 and seeing connectivity issues..."
+  },
+  "account_id": 9479917,
+  "zendesk_event_version": "2022-11-06"
+}

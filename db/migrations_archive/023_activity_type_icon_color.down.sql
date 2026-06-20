@@ -1,0 +1,2 @@
+ALTER TABLE activity_types DROP COLUMN IF EXISTS icon;
+ALTER TABLE activity_types DROP COLUMN IF EXISTS color;

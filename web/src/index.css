@@ -1,0 +1,1007 @@
+/* Typography - Clash Display for headings, DM Sans for body */
+@import url("https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=JetBrains+Mono:wght@400;500&display=swap");
+
+@import "tailwindcss";
+@plugin "@tailwindcss/typography";
+
+/* Syntax highlighting for code blocks - theme aware */
+@import "highlight.js/styles/github-dark.css" (prefers-color-scheme: dark);
+@import "highlight.js/styles/github.css" (prefers-color-scheme: light);
+
+/* ============================================
+   BASE THEME (defaults used by Tailwind)
+   ============================================ */
+@theme {
+  --radius: 0.75rem;
+
+  /* These are the base values, overridden by .light/.dark classes */
+  --color-background: hsl(220 15% 6%);
+  --color-foreground: hsl(0 0% 95%);
+  --color-card: hsl(220 15% 9%);
+  --color-card-foreground: hsl(0 0% 95%);
+  --color-popover: hsl(220 15% 10%);
+  --color-popover-foreground: hsl(0 0% 95%);
+  --color-primary: hsl(263 70% 50%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(220 14% 14%);
+  --color-secondary-foreground: hsl(0 0% 90%);
+  --color-muted: hsl(220 14% 16%);
+  --color-muted-foreground: hsl(220 10% 55%);
+  --color-accent: hsl(220 14% 18%);
+  --color-accent-foreground: hsl(0 0% 95%);
+  --color-destructive: hsl(0 72% 55%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(220 14% 18%);
+  --color-input: hsl(220 14% 14%);
+  --color-ring: hsl(263 70% 50%);
+
+  /* Custom dashboard colors */
+  --color-risk-critical: hsl(0 85% 60%);
+  --color-risk-warning: hsl(38 95% 55%);
+  --color-risk-healthy: hsl(155 70% 45%);
+}
+
+/* ============================================
+   DARK THEME - "Obsidian Violet"
+   Deep, sophisticated dark with purple accents
+   ============================================ */
+:root.dark {
+  --color-background: hsl(250 20% 6%);
+  --color-foreground: hsl(0 0% 95%);
+  --color-card: hsl(250 18% 9%);
+  --color-card-foreground: hsl(0 0% 95%);
+  --color-popover: hsl(250 18% 10%);
+  --color-popover-foreground: hsl(0 0% 95%);
+  --color-primary: hsl(263 70% 58%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(250 16% 14%);
+  --color-secondary-foreground: hsl(0 0% 90%);
+  --color-muted: hsl(250 14% 16%);
+  --color-muted-foreground: hsl(250 10% 55%);
+  --color-accent: hsl(250 14% 18%);
+  --color-accent-foreground: hsl(0 0% 95%);
+  --color-destructive: hsl(0 72% 55%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(250 14% 18%);
+  --color-input: hsl(250 14% 14%);
+  --color-ring: hsl(263 70% 58%);
+  --color-risk-critical: hsl(0 85% 60%);
+  --color-risk-warning: hsl(38 95% 55%);
+  --color-risk-healthy: hsl(155 70% 45%);
+
+  /* Dark theme specific */
+  --glow-critical: 0 0 20px hsla(0, 85%, 60%, 0.4);
+  --glow-warning: 0 0 20px hsla(38, 95%, 55%, 0.35);
+  --glow-healthy: 0 0 20px hsla(155, 70%, 45%, 0.35);
+  --glow-primary: 0 0 30px hsla(263, 70%, 58%, 0.4);
+  --glass-bg: linear-gradient(
+    135deg,
+    hsla(250, 18%, 12%, 0.8) 0%,
+    hsla(250, 18%, 8%, 0.9) 100%
+  );
+  --glass-border: hsla(250, 14%, 25%, 0.5);
+  --glass-shadow: 0 4px 24px hsla(0, 0%, 0%, 0.4),
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.04);
+  --noise-opacity: 0.015;
+  --scrollbar-thumb: hsl(250 14% 22%);
+  --scrollbar-thumb-hover: hsl(250 14% 28%);
+}
+
+/* ============================================
+   LIGHT THEME - "Soft Lavender"
+   Clean light tones with refined purple accents
+   ============================================ */
+:root.light {
+  --color-background: hsl(250 20% 98%);
+  --color-foreground: hsl(250 25% 12%);
+  --color-card: hsl(0 0% 100%);
+  --color-card-foreground: hsl(250 25% 12%);
+  --color-popover: hsl(0 0% 100%);
+  --color-popover-foreground: hsl(250 25% 12%);
+  --color-primary: hsl(263 70% 50%);
+  --color-primary-foreground: hsl(0 0% 100%);
+  --color-secondary: hsl(250 15% 94%);
+  --color-secondary-foreground: hsl(250 20% 25%);
+  --color-muted: hsl(250 12% 92%);
+  --color-muted-foreground: hsl(250 10% 45%);
+  --color-accent: hsl(250 15% 90%);
+  --color-accent-foreground: hsl(250 20% 20%);
+  --color-destructive: hsl(0 72% 50%);
+  --color-destructive-foreground: hsl(0 0% 100%);
+  --color-border: hsl(250 12% 88%);
+  --color-input: hsl(250 15% 94%);
+  --color-ring: hsl(263 70% 50%);
+  --color-risk-critical: hsl(0 75% 50%);
+  --color-risk-warning: hsl(38 90% 45%);
+  --color-risk-healthy: hsl(155 65% 38%);
+
+  /* Light theme specific */
+  --glow-critical: 0 0 12px hsla(0, 75%, 50%, 0.25);
+  --glow-warning: 0 0 12px hsla(38, 90%, 45%, 0.2);
+  --glow-healthy: 0 0 12px hsla(155, 65%, 38%, 0.2);
+  --glow-primary: 0 0 20px hsla(263, 70%, 50%, 0.2);
+  --glass-bg: linear-gradient(
+    135deg,
+    hsla(0, 0%, 100%, 0.9) 0%,
+    hsla(250, 20%, 99%, 0.95) 100%
+  );
+  --glass-border: hsla(250, 12%, 85%, 0.6);
+  --glass-shadow: 0 4px 24px hsla(250, 25%, 20%, 0.08),
+    inset 0 1px 0 hsla(0, 0%, 100%, 0.8);
+  --noise-opacity: 0.02;
+  --scrollbar-thumb: hsl(250 12% 82%);
+  --scrollbar-thumb-hover: hsl(250 12% 75%);
+}
+
+/* ============================================
+   BASE STYLES
+   ============================================ */
+* {
+  border-color: var(--color-border);
+}
+
+html {
+  font-family: "DM Sans", system-ui, sans-serif;
+  color-scheme: light dark;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-foreground);
+  margin: 0;
+  min-height: 100vh;
+  font-feature-settings: "ss01" on, "ss02" on;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Subtle noise texture overlay - fades in to prevent flash */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0;
+  pointer-events: none;
+  z-index: 9999;
+  animation: noise-fade-in 0.5s ease-out 0.1s forwards;
+}
+
+@keyframes noise-fade-in {
+  to {
+    opacity: var(--noise-opacity, 0.015);
+  }
+}
+
+/* Headings typography */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-display {
+  font-family: "Clash Display", "DM Sans", system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  word-spacing: 0.2em;
+}
+
+/* Monospace for numbers/data */
+.font-mono,
+.tabular-nums {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* ============================================
+   GLASS CARD EFFECT
+   ============================================ */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  /* GPU acceleration for smooth scroll performance */
+  transform: translateZ(0);
+  contain: paint;
+}
+
+/* ============================================
+   INDICATOR DOTS
+   ============================================ */
+.indicator-critical {
+  background: var(--color-risk-critical);
+  box-shadow: var(--glow-critical);
+  animation: pulse-critical 2s ease-in-out infinite;
+}
+
+.indicator-warning {
+  background: var(--color-risk-warning);
+  box-shadow: var(--glow-warning);
+  animation: pulse-warning 2.5s ease-in-out infinite;
+}
+
+.indicator-healthy {
+  background: var(--color-risk-healthy);
+  box-shadow: var(--glow-healthy);
+}
+
+/* Dark mode pulse animations - more intense glow */
+:root.dark .indicator-critical {
+  animation: pulse-critical-dark 2s ease-in-out infinite;
+}
+
+:root.dark .indicator-warning {
+  animation: pulse-warning-dark 2.5s ease-in-out infinite;
+}
+
+/* Light mode pulse animations - subtler */
+:root.light .indicator-critical {
+  animation: pulse-critical-light 2s ease-in-out infinite;
+}
+
+:root.light .indicator-warning {
+  animation: pulse-warning-light 2.5s ease-in-out infinite;
+}
+
+@keyframes pulse-critical-dark {
+  0%,
+  100% {
+    box-shadow: 0 0 12px hsla(0, 85%, 60%, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 24px hsla(0, 85%, 60%, 0.7);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-warning-dark {
+  0%,
+  100% {
+    box-shadow: 0 0 10px hsla(38, 95%, 55%, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 18px hsla(38, 95%, 55%, 0.6);
+  }
+}
+
+@keyframes pulse-critical-light {
+  0%,
+  100% {
+    box-shadow: 0 0 8px hsla(0, 75%, 50%, 0.3);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 16px hsla(0, 75%, 50%, 0.45);
+    transform: scale(1.05);
+  }
+}
+
+@keyframes pulse-warning-light {
+  0%,
+  100% {
+    box-shadow: 0 0 6px hsla(38, 90%, 45%, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 12px hsla(38, 90%, 45%, 0.4);
+  }
+}
+
+/* Legacy keyframes for base */
+@keyframes pulse-critical {
+  0%,
+  100% {
+    box-shadow: 0 0 12px hsla(0, 85%, 60%, 0.5);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 24px hsla(0, 85%, 60%, 0.7);
+    transform: scale(1.1);
+  }
+}
+
+@keyframes pulse-warning {
+  0%,
+  100% {
+    box-shadow: 0 0 10px hsla(38, 95%, 55%, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 18px hsla(38, 95%, 55%, 0.6);
+  }
+}
+
+/* ============================================
+   REVEAL ANIMATIONS
+   ============================================ */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slide-in-right {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease-out forwards;
+}
+
+.animate-slide-in {
+  animation: slide-in-right 0.4s ease-out forwards;
+}
+
+/* Delay utility classes for staggered animations */
+.delay-100 {
+  animation-delay: 100ms;
+}
+.delay-200 {
+  animation-delay: 200ms;
+}
+.delay-300 {
+  animation-delay: 300ms;
+}
+.delay-400 {
+  animation-delay: 400ms;
+}
+.delay-500 {
+  animation-delay: 500ms;
+}
+
+/* ============================================
+   HOVER EFFECTS
+   ============================================ */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+:root.dark .hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px hsla(0, 0%, 0%, 0.5),
+    0 0 0 1px hsla(263, 70%, 58%, 0.15);
+}
+
+:root.light .hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px hsla(250, 25%, 20%, 0.12),
+    0 0 0 1px hsla(263, 70%, 50%, 0.15);
+}
+
+/* Button hover glow */
+.btn-glow:hover {
+  box-shadow: var(--glow-primary);
+}
+
+/* ============================================
+   GRADIENT TEXT
+   ============================================ */
+:root.dark .gradient-text {
+  background: linear-gradient(
+    135deg,
+    hsl(263 70% 65%) 0%,
+    hsl(280 65% 55%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+:root.light .gradient-text {
+  background: linear-gradient(
+    135deg,
+    hsl(263 70% 50%) 0%,
+    hsl(280 60% 42%) 100%
+  );
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   SCROLLBAR
+   ============================================ */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ============================================
+   CODE BLOCK STYLING
+   ============================================ */
+.prose pre,
+.prose code,
+.hljs {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+/* Ensure code blocks integrate with theme */
+.prose pre {
+  background: var(--color-muted);
+  border: 1px solid var(--color-border);
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.prose pre code {
+  background: transparent;
+  padding: 0;
+}
+
+/* ============================================
+   PROSE TYPOGRAPHY
+   ============================================ */
+.prose {
+  --tw-prose-body: var(--color-foreground);
+  --tw-prose-headings: var(--color-foreground);
+  --tw-prose-lead: var(--color-muted-foreground);
+  --tw-prose-links: var(--color-primary);
+  --tw-prose-bold: var(--color-foreground);
+  --tw-prose-counters: var(--color-muted-foreground);
+  --tw-prose-bullets: var(--color-muted-foreground);
+  --tw-prose-hr: var(--color-border);
+  --tw-prose-quotes: var(--color-foreground);
+  --tw-prose-quote-borders: var(--color-border);
+  --tw-prose-captions: var(--color-muted-foreground);
+  --tw-prose-code: var(--color-foreground);
+  --tw-prose-pre-code: var(--color-foreground);
+  --tw-prose-pre-bg: var(--color-muted);
+  --tw-prose-th-borders: var(--color-border);
+  --tw-prose-td-borders: var(--color-border);
+}
+
+/* ============================================
+   METRIC VALUE STYLING
+   ============================================ */
+.metric-value {
+  font-family: "Clash Display", "DM Sans", system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+/* ============================================
+   RISK CARDS - Theme Specific
+   ============================================ */
+:root.dark .risk-card-critical {
+  background: linear-gradient(
+    135deg,
+    hsla(0, 60%, 20%, 0.4) 0%,
+    hsla(0, 50%, 12%, 0.6) 100%
+  );
+  border: 1px solid hsla(0, 70%, 40%, 0.4);
+}
+
+:root.dark .risk-card-warning {
+  background: linear-gradient(
+    135deg,
+    hsla(38, 60%, 20%, 0.4) 0%,
+    hsla(38, 50%, 12%, 0.6) 100%
+  );
+  border: 1px solid hsla(38, 70%, 40%, 0.35);
+}
+
+:root.dark .risk-card-healthy {
+  background: linear-gradient(
+    135deg,
+    hsla(155, 50%, 18%, 0.4) 0%,
+    hsla(155, 40%, 10%, 0.6) 100%
+  );
+  border: 1px solid hsla(155, 60%, 35%, 0.35);
+}
+
+:root.light .risk-card-critical {
+  background: linear-gradient(
+    135deg,
+    hsla(0, 85%, 96%, 1) 0%,
+    hsla(0, 70%, 94%, 1) 100%
+  );
+  border: 1px solid hsla(0, 60%, 85%, 0.8);
+}
+
+:root.light .risk-card-warning {
+  background: linear-gradient(
+    135deg,
+    hsla(40, 90%, 96%, 1) 0%,
+    hsla(35, 80%, 93%, 1) 100%
+  );
+  border: 1px solid hsla(35, 70%, 82%, 0.8);
+}
+
+:root.light .risk-card-healthy {
+  background: linear-gradient(
+    135deg,
+    hsla(155, 60%, 96%, 1) 0%,
+    hsla(150, 50%, 93%, 1) 100%
+  );
+  border: 1px solid hsla(150, 50%, 82%, 0.8);
+}
+
+/* ============================================
+   TABLE ROW HOVER
+   ============================================ */
+.table-row-hover {
+  transition: background-color 0.15s ease;
+}
+
+:root.dark .table-row-hover:hover {
+  background: linear-gradient(
+    90deg,
+    hsla(263, 70%, 58%, 0.08) 0%,
+    transparent 100%
+  );
+}
+
+:root.light .table-row-hover:hover {
+  background: linear-gradient(
+    90deg,
+    hsla(263, 70%, 50%, 0.08) 0%,
+    transparent 100%
+  );
+}
+
+/* ============================================
+   THEME TOGGLE BUTTON ANIMATION
+   ============================================ */
+@keyframes theme-icon-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.theme-icon-animate {
+  animation: theme-icon-spin 0.5s ease-out;
+}
+
+/* ============================================
+   SCROLLBAR UTILITIES
+   ============================================ */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* ============================================
+   AI CHAT COMPONENT STYLES
+   ============================================ */
+
+/* Floating button glow effect */
+.ai-chat-glow {
+  box-shadow: 0 4px 20px hsla(263, 70%, 50%, 0.4),
+    0 0 40px hsla(263, 70%, 50%, 0.2), inset 0 1px 0 hsla(0, 0%, 100%, 0.2);
+  animation: ai-chat-pulse 3s ease-in-out infinite;
+}
+
+@keyframes ai-chat-pulse {
+  0%,
+  100% {
+    box-shadow: 0 4px 20px hsla(263, 70%, 50%, 0.4),
+      0 0 40px hsla(263, 70%, 50%, 0.2), inset 0 1px 0 hsla(0, 0%, 100%, 0.2);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 6px 28px hsla(263, 70%, 50%, 0.5),
+      0 0 60px hsla(263, 70%, 50%, 0.3), inset 0 1px 0 hsla(0, 0%, 100%, 0.2);
+    transform: scale(1.02);
+  }
+}
+
+.ai-chat-toggle:hover {
+  transform: scale(1.05);
+}
+
+.ai-chat-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Chat panel styling */
+.ai-chat-panel {
+  box-shadow: 0 25px 50px -12px hsla(0, 0%, 0%, 0.4),
+    0 0 0 1px var(--glass-border), inset 0 1px 0 hsla(0, 0%, 100%, 0.05);
+}
+
+:root.light .ai-chat-panel {
+  box-shadow: 0 25px 50px -12px hsla(250, 25%, 20%, 0.15),
+    0 0 0 1px hsla(250, 12%, 88%, 0.8), inset 0 1px 0 hsla(0, 0%, 100%, 0.9);
+}
+
+/* Assistant icon shimmer */
+.ai-assistant-icon {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-assistant-icon::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    45deg,
+    transparent 30%,
+    hsla(0, 0%, 100%, 0.15) 50%,
+    transparent 70%
+  );
+  animation: ai-shimmer 4s ease-in-out infinite;
+}
+
+@keyframes ai-shimmer {
+  0%,
+  100% {
+    transform: translateX(-100%) rotate(45deg);
+  }
+  50% {
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+/* Context dot pulse */
+.ai-context-dot {
+  animation: ai-context-pulse 2s ease-in-out infinite;
+}
+
+@keyframes ai-context-pulse {
+  0%,
+  100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 hsla(155, 70%, 45%, 0.5);
+  }
+  50% {
+    opacity: 0.8;
+    box-shadow: 0 0 0 4px hsla(155, 70%, 45%, 0);
+  }
+}
+
+/* Typing indicator animation */
+.ai-typing-dot {
+  animation: ai-typing-bounce 1.4s ease-in-out infinite;
+}
+
+.ai-typing-dot:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.ai-typing-dot:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.ai-typing-dot:nth-child(3) {
+  animation-delay: 320ms;
+}
+
+@keyframes ai-typing-bounce {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+
+/* Message animation */
+.ai-message {
+  animation: ai-message-appear 0.3s ease-out;
+}
+
+@keyframes ai-message-appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Suggestion card hover effect */
+.ai-suggestion-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.ai-suggestion-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsla(263, 70%, 50%, 0.05),
+    transparent
+  );
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+.ai-suggestion-card:hover::before {
+  transform: translateX(100%);
+}
+
+/* Responsive adjustments for AI chat */
+@media (max-width: 480px) {
+  .ai-chat-panel:not([class*="inset-4"]) {
+    right: 1rem;
+    left: 1rem;
+    bottom: 5rem;
+    width: auto;
+    max-width: none;
+    max-height: calc(100vh - 7rem);
+  }
+
+  .ai-chat-toggle:not([class*="h-10"]) {
+    height: 3rem;
+    width: 3rem;
+    bottom: 1rem;
+    right: 1rem;
+  }
+}
+
+/* Activity highlight flash animation */
+@keyframes highlight-flash {
+  0% {
+    background-color: rgb(251 191 36 / 0.3);
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+.highlight-flash {
+  animation: highlight-flash 2s ease-out forwards;
+}
+
+/* ============================================
+   FILTER BADGE ANIMATION
+   ============================================ */
+@keyframes pulse-once {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.1);
+  }
+}
+
+.animate-pulse-once {
+  animation: pulse-once 0.3s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-pulse-once {
+    animation: none;
+  }
+}
+
+/* ============================================
+   TRIGGER MODAL ENHANCEMENTS
+   ============================================ */
+
+/* Circuit pattern animation for trigger modal */
+@keyframes circuit-pulse {
+  0%, 100% {
+    opacity: 0.02;
+  }
+  50% {
+    opacity: 0.04;
+  }
+}
+
+.trigger-modal-circuit {
+  animation: circuit-pulse 8s ease-in-out infinite;
+}
+
+/* Step indicator glow */
+.step-indicator-active {
+  box-shadow: 0 0 20px hsla(263, 70%, 58%, 0.4),
+              0 0 40px hsla(263, 70%, 58%, 0.2);
+}
+
+/* Flow line gradient animation */
+@keyframes flow-gradient {
+  0% {
+    background-position: 0% 0%;
+  }
+  100% {
+    background-position: 0% 200%;
+  }
+}
+
+.flow-line-animated {
+  background: linear-gradient(
+    180deg,
+    hsl(38 95% 55%) 0%,
+    hsl(263 70% 58%) 50%,
+    hsl(155 70% 45%) 100%
+  );
+  background-size: 100% 200%;
+  animation: flow-gradient 3s ease-in-out infinite;
+}
+
+/* Card selection hover effect */
+.trigger-card-selectable {
+  position: relative;
+  overflow: hidden;
+}
+
+.trigger-card-selectable::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    hsla(263, 70%, 58%, 0.1) 0%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.trigger-card-selectable:hover::before {
+  opacity: 1;
+}
+
+/* Modal entrance animation enhancement */
+@keyframes modal-enter {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.trigger-modal-enter {
+  animation: modal-enter 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Subtle shimmer effect for create button */
+@keyframes shimmer-slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    hsla(0, 0%, 100%, 0.15),
+    transparent
+  );
+  animation: shimmer-slide 2s infinite;
+}
+
+/* ============================================
+   CONDITION BUILDER ANIMATIONS
+   ============================================ */
+
+/* Card selection animation */
+@keyframes condition-card-select {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.condition-card-selected {
+  animation: condition-card-select 200ms ease-out;
+}
+
+/* Expand/collapse animation for config area */
+@keyframes config-expand {
+  from {
+    opacity: 0;
+    max-height: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    max-height: 500px;
+    transform: translateY(0);
+  }
+}
+
+.config-expand-enter {
+  animation: config-expand 200ms ease-out forwards;
+}
+
+/* Logic chip flip animation */
+@keyframes chip-flip {
+  0% {
+    transform: rotateX(0deg);
+  }
+  50% {
+    transform: rotateX(90deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+.logic-chip-toggle {
+  animation: chip-flip 200ms ease-in-out;
+}

@@ -1,0 +1,2 @@
+-- Embedded fallback seed data placeholder.
+-- Run `make seed-export` to generate real anonymized seed SQL.

@@ -1,0 +1,36 @@
+# Build stage
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /build
+
+# Copy go mod files
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source and build CLI binary
+COPY . .
+# Copy migrations to internal/migrate for embed
+RUN cp -r db/migrations internal/migrate/migrations
+# Copy seed data to internal/seed for embed
+RUN mkdir -p internal/seed && \
+    (cp db/seed/seed.sql internal/seed/seed.sql 2>/dev/null || echo "-- no seed data" > internal/seed/seed.sql)
+RUN CGO_ENABLED=0 go build -tags embedmigrations -o c360 ./cmd/cli
+
+# Final stage
+FROM alpine:latest
+
+# Install ca-certificates for HTTPS, wget for cloud-sql-proxy quitquitquit signal, and bash for scripts
+RUN apk --no-cache add ca-certificates wget bash
+
+WORKDIR /app
+
+# Copy the binary
+COPY --from=builder /build/c360 /app/c360
+
+# Use non-root user
+RUN addgroup -g 1000 appuser && \
+    adduser -D -u 1000 -G appuser appuser
+USER appuser
+
+ENTRYPOINT ["/app/c360"]
+CMD ["--help"]

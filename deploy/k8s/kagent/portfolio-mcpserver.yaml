@@ -1,0 +1,49 @@
+# MCPServer CRD for Customer360 Portfolio Analyzer
+# This registers the MCP server with kagent for tool discovery.
+#
+# Prerequisites:
+# - cloud-sql-proxy.yaml deployed first (provides DB connectivity)
+# - customer360-config and customer360-secrets in kagent namespace
+#
+# Usage:
+#   kubectl apply -f deploy/k8s/kagent/cloud-sql-proxy.yaml
+#   kubectl apply -f deploy/k8s/kagent/portfolio-mcpserver.yaml
+---
+apiVersion: kagent.dev/v1alpha1
+kind: MCPServer
+metadata:
+  name: portfolio-mcp
+  namespace: kagent
+  labels:
+    app: portfolio-mcp
+    component: mcp-server
+  annotations:
+    kmcp.dev/description: "Customer360 Portfolio Analysis MCP Server - provides tools for querying accounts, interactions, and health metrics"
+    kmcp.dev/project-name: portfolio-mcp
+spec:
+  transportType: http
+  httpTransport:
+    path: "/"
+    targetPort: 3000
+  deployment:
+    port: 3000
+    image: us-central1-docker.pkg.dev/customer-success-386314/apps/customer360/mcp-server:latest
+    cmd: "/app/mcp-server"
+    args:
+      - "serve"
+      - "--transport"
+      - "http"
+      - "--port"
+      - "3000"
+    env:
+      # Individual DB components - MCP server builds DATABASE_URL from these
+      # DB_PASSWORD comes from secretRef below
+      DB_HOST: "cloud-sql-proxy"
+      DB_PORT: "5432"
+      DB_NAME: "customer360"
+      DB_USER: "customer360"
+      DB_SSLMODE: "disable"
+      VERTEX_PROJECT_ID: "customer-success-386314"
+      LOG_LEVEL: "info"
+    secretRefs:
+      - name: customer360-secrets

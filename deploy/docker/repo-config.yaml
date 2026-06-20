@@ -1,0 +1,26 @@
+# Maps product names (as customers know them) to their source code repositories.
+# Mount repos read-only at /repos/ via Docker bind mount:
+#   -v /opt/solo-repos:/repos:ro
+# Pass to reproduction server:
+#   --repos-config /etc/reproduction/repos.yaml
+repos:
+  gloo-mesh:
+    path: /repos/gloo-mesh
+    tag_pattern: "v{version}.*"
+    languages: [go, yaml]
+  kgateway:
+    path: /repos/kgateway
+    tag_pattern: "v{version}.*"
+    languages: [go, rust, yaml]
+  gloo-edge:
+    path: /repos/solo-projects
+    tag_pattern: "v{version}.*"
+    languages: [go, yaml]
+  solo-istio:
+    path: /repos/solo-istio
+    tag_pattern: "{version}.*"
+    languages: [go, yaml]
+  agentgateway:
+    path: /repos/agentgateway
+    tag_pattern: "v{version}.*"
+    languages: [rust, yaml]

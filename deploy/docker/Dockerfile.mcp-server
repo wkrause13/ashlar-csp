@@ -1,0 +1,34 @@
+# Build stage
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /build
+
+# Copy dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build mcp-server binary
+RUN CGO_ENABLED=0 go build -o mcp-server ./cmd/mcp-server
+
+# Runtime stage
+FROM alpine:latest
+
+# Install ca-certificates for HTTPS connections and wget for health checks
+RUN apk --no-cache add ca-certificates wget
+
+WORKDIR /app
+
+COPY --from=builder /build/mcp-server /app/mcp-server
+
+# MCP server typically runs on port 8090 for HTTP transport
+EXPOSE 8090
+
+# Health check for Kubernetes probes
+HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
+    CMD wget --no-verbose --tries=1 --spider http://localhost:8090/health || exit 1
+
+ENTRYPOINT ["/app/mcp-server"]
+CMD ["serve", "--transport", "http", "--port", "8090"]

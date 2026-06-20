@@ -1,0 +1,78 @@
+# Quarterly hygiene job: refresh account_teams via the Kimi K2.6 agent loop.
+#
+# First two quarters should run with --dry-run-writes so the agent's intent
+# is logged but no team mutations are applied. Once the output looks right,
+# remove that flag.
+#
+# Adapt namespace, image tag, secret refs, and MCP service DNS for your
+# GitOps repo before applying.
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: mine-teams
+  namespace: customer360
+  labels:
+    app: customer360
+    component: hygiene
+spec:
+  # 05:30 UTC on the 1st of Jan/Apr/Jul/Oct.
+  schedule: "30 5 1 1,4,7,10 *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 5
+  startingDeadlineSeconds: 3600
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 21600   # 6h hard ceiling for the whole run
+      ttlSecondsAfterFinished: 1209600
+      template:
+        spec:
+          restartPolicy: Never
+          serviceAccountName: customer360-api
+          containers:
+            - name: c360
+              image: ghcr.io/solo-io/customer360-cli:latest
+              imagePullPolicy: IfNotPresent
+              command: ["/app/c360"]
+              args:
+                - hygiene
+                - mine-teams
+                - --scope-arr-min=0
+                - --stale-days=90
+                - --max-turns=30
+                - --max-tool-calls=200
+                - --temperature=0.2
+                - --model=accounts/fireworks/models/kimi-k2p6
+                - --mcp-url=http://mcp-server.kagent.svc.cluster.local:8081/mcp
+                - --dry-run-writes   # remove after first 2 successful quarters
+              env:
+                - name: DATABASE_URL
+                  valueFrom:
+                    secretKeyRef:
+                      name: customer360-db
+                      key: url
+                - name: FIREWORKS_API_KEY
+                  valueFrom:
+                    secretKeyRef:
+                      name: customer360-hygiene
+                      key: fireworks-api-key
+                - name: C360_API_KEY     # forwarded to the MCP server as Bearer auth
+                  valueFrom:
+                    secretKeyRef:
+                      name: customer360-hygiene
+                      key: api-key
+              resources:
+                requests:
+                  cpu: "200m"
+                  memory: "256Mi"
+                limits:
+                  cpu: "1"
+                  memory: "1Gi"
+              securityContext:
+                allowPrivilegeEscalation: false
+                runAsNonRoot: true
+                runAsUser: 65532
+                capabilities:
+                  drop: ["ALL"]
+                readOnlyRootFilesystem: true

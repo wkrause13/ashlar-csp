@@ -1,0 +1,4 @@
+# Migrations are copied from db/migrations for embedding
+# During build (Dockerfile copies them), or locally via:
+#   cp -r db/migrations internal/migrate/migrations
+migrations/

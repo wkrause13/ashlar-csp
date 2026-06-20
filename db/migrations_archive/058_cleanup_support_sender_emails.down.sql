@@ -1,0 +1,1 @@
+-- Irreversible data deletion. No down migration.

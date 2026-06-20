@@ -1,0 +1,183 @@
+# MCP Server Kubernetes manifests for Customer360 Portfolio Analyzer
+# This deploys the MCP server as a Kubernetes service that the insights agent
+# connects to for portfolio analysis tools.
+#
+# Prerequisites:
+# - customer360-config configmap (copied from customer360 namespace)
+# - customer360-secrets secret (copied from customer360 namespace)
+# - customer360-api service account with Cloud SQL access
+# - kagent namespace exists
+#
+# Usage:
+#   kubectl apply -f deploy/k8s/kagent/mcp-server.yaml
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: portfolio-mcp
+  namespace: kagent
+  labels:
+    app: portfolio-mcp
+    component: mcp-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: portfolio-mcp
+  template:
+    metadata:
+      labels:
+        app: portfolio-mcp
+        component: mcp-server
+        # Label for kagent MCP service discovery
+        kagent.dev/mcp-service: "true"
+    spec:
+      # Service account with Cloud SQL access
+      serviceAccountName: customer360-api
+
+      containers:
+        - name: mcp-server
+          image: us-central1-docker.pkg.dev/customer-success-386314/apps/customer360/mcp-server:latest
+          args:
+            - "serve"
+            - "--transport"
+            - "http"
+            - "--port"
+            - "8090"
+          ports:
+            - name: http
+              containerPort: 8090
+              protocol: TCP
+          env:
+            # Database connection (built from components, sslmode=disable for Cloud SQL proxy)
+            - name: DB_HOST
+              valueFrom:
+                configMapKeyRef:
+                  name: customer360-config
+                  key: DB_HOST
+            - name: DB_PORT
+              valueFrom:
+                configMapKeyRef:
+                  name: customer360-config
+                  key: DB_PORT
+            - name: DB_NAME
+              valueFrom:
+                configMapKeyRef:
+                  name: customer360-config
+                  key: DB_NAME
+            - name: DB_USER
+              valueFrom:
+                configMapKeyRef:
+                  name: customer360-config
+                  key: DB_USER
+            - name: DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: customer360-secrets
+                  key: DB_PASSWORD
+            # Build DATABASE_URL inline (sslmode=disable for Cloud SQL proxy)
+            - name: DATABASE_URL
+              value: "postgres://$(DB_USER):$(DB_PASSWORD)@$(DB_HOST):$(DB_PORT)/$(DB_NAME)?sslmode=disable"
+
+            # Vertex AI for embeddings (semantic search)
+            - name: VERTEX_PROJECT_ID
+              value: "customer-success-386314"
+
+            # Log level
+            - name: LOG_LEVEL
+              value: "info"
+            - name: MCP_OIDC_ISSUER_URL
+              value: "https://keycloak.apps.cs.solo.io/realms/kagent-dev"
+            - name: MCP_OIDC_AUDIENCE
+              value: "https://mcp.cs.solo.io"
+
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 5
+            periodSeconds: 30
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8090
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            readOnlyRootFilesystem: true
+
+        # Cloud SQL Auth Proxy sidecar
+        - name: cloud-sql-proxy
+          image: gcr.io/cloud-sql-connectors/cloud-sql-proxy:2.8.0
+          args:
+            - "--port=5432"
+            - "customer-success-386314:us-central1:customer360"
+          ports:
+            - name: postgres
+              containerPort: 5432
+              protocol: TCP
+          resources:
+            requests:
+              cpu: "50m"
+              memory: "64Mi"
+            limits:
+              cpu: "100m"
+              memory: "128Mi"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            runAsNonRoot: true
+            runAsUser: 65532
+            runAsGroup: 65532
+
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+
+      # Graceful shutdown
+      terminationGracePeriodSeconds: 30
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: portfolio-mcp
+  namespace: kagent
+  labels:
+    app: portfolio-mcp
+    component: mcp-server
+    # Required label for kagent MCP service discovery
+    kagent.dev/mcp-service: "true"
+spec:
+  type: ClusterIP
+  ports:
+    - name: http
+      port: 8090
+      targetPort: 8090
+      protocol: TCP
+  selector:
+    app: portfolio-mcp

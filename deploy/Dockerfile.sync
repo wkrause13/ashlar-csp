@@ -1,0 +1,33 @@
+# Build stage
+FROM golang:1.25-alpine AS builder
+
+WORKDIR /build
+
+# Copy dependencies
+COPY go.mod go.sum ./
+RUN go mod download
+
+# Copy source code
+COPY . .
+
+# Build sync binary
+RUN CGO_ENABLED=0 go build -o sync ./cmd/sync
+
+# Runtime stage - use node:alpine for Salesforce CLI support
+FROM node:22-alpine
+
+# Install required packages:
+# - ca-certificates: for HTTPS connections
+# - bash: needed for SF CLI and scripts
+# - wget: for health check signals
+# - coreutils: provides GNU env which supports -S option (required by SF CLI shebang)
+RUN apk --no-cache add ca-certificates bash wget coreutils
+
+# Install Salesforce CLI
+RUN npm install -g @salesforce/cli
+
+WORKDIR /app
+
+COPY --from=builder /build/sync /app/sync
+
+ENTRYPOINT ["/app/sync"]
